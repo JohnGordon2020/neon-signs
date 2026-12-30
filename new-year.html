@@ -227,7 +227,7 @@
   };
   const fwTick=now=>{
     const dt=Math.min(.05,(now-fwLast)/1000);fwLast=now;const r=devicePixelRatio||1;
-    if(now>nextLaunch){launch();if(Math.random()<.3)setTimeout(launch,250);nextLaunch=now+700+Math.random()*1700;}
+    if(now>nextLaunch){launch();if(Math.random()<.3)setTimeout(launch,250);nextLaunch=now+450+Math.random()*1000;}
     for(const k of rockets){k.y-=k.v*dt;k.x+=(k.tx-k.x)*dt*1.5;}
     rockets=rockets.filter(k=>{if(k.y<=k.ty){explode(k.x,k.y);return false;}return true;});
     for(const p of parts)step(p,dt,r);
