@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meals on Wheels holiday neon sign</title>
+<meta name="claude:search" content="A full-screen holiday version of the Meals on Wheels Central Texas neon sign: the logo glows in its usual colours on a brick wall under a string of twinkling holiday lights with a couple of cracked, burned-out bulbs that occasionally spark, with falling snow that slowly piles up on the logo and melts away every five minutes, neon snowflakes and a red Happy Holidays script. Made for a TV or lobby display. Also called holiday digital signage or a festive screensaver.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#120d0b;overflow:hidden}
+  body{font-family:system-ui,sans-serif;color:#cfc4bc}
+  body.idle{cursor:none}
+  .wall{width:100vw;height:100vh;overflow:hidden;cursor:pointer;
+    background-color:#2a1c17;
+    background-image:
+      linear-gradient(#1a110e 3px,transparent 3px),
+      linear-gradient(90deg,#1a110e 3px,transparent 3px),
+      linear-gradient(90deg,#1a110e 3px,transparent 3px);
+    background-size:100% 46px,120px 92px,120px 92px;
+    background-position:0 0,0 0,60px 46px;
+    box-shadow:inset 0 0 180px 40px rgba(0,0,0,.85);}
+  svg{width:100%;height:100%;display:block}
+  .tube{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s, filter .25s}
+  .off .tube{opacity:.18;filter:none!important}
+  .off .halo{opacity:0}
+  .halo{transition:opacity .3s}
+  .flick{animation:flick 6s infinite}
+  .buzz{animation:buzz 3.2s infinite}
+  @keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.25}}
+  @keyframes buzz{0%,100%{opacity:1}50%{opacity:.93}}
+  #fs{position:fixed;right:20px;bottom:20px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5a4a42;background:rgba(20,14,12,.8);color:#e8ddd5;font:15px system-ui,sans-serif;cursor:pointer;transition:opacity .4s}
+  #fs:focus-visible{outline:2px solid #14c8d4;outline-offset:2px}
+  body.idle #fs{opacity:0;pointer-events:none}
+  .script,.bulb,.flake{transition:opacity .25s}
+  .off .script,.off .flake{opacity:.15}
+  .off .bulb{opacity:.25!important;animation:none}
+  .off .sparks{display:none}
+  .bulb{animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:1}50%{opacity:.4}}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #snow{position:fixed;inset:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.flick,.buzz,.bulb,.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="wall" id="wall" title="Click to switch the sign on/off">
+<svg viewBox="0 -34 1100 618" role="img" aria-label="Meals on Wheels Central Texas logo as a neon sign, decorated for the holidays">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="800">
+      <feGaussianBlur stdDeviation="2.5" result="b1"/>
+      <feGaussianBlur stdDeviation="8" result="b2"/>
+      <feGaussianBlur stdDeviation="20" result="b3"/>
+      <feMerge><feMergeNode in="b3"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="spill" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2ec4c9" stop-opacity=".22"/>
+      <stop offset="60%" stop-color="#8cd03c" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spillRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3348" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="50%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#ffcf6b" stop-opacity=".13"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spoke"><path d="M0 0 V-26 M0 -12 L-8 -20 M0 -12 L8 -20 M0 -20 L-5 -26 M0 -20 L5 -26"/></g>
+    <g id="flakeShape"><use href="#spoke"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/></g>
+  </defs>
+
+  <rect class="halo" x="-100" y="-34" width="1300" height="260" fill="url(#warm)"/>
+  <ellipse class="halo" cx="550" cy="275" rx="520" ry="240" fill="url(#spill)"/>
+  <ellipse class="halo" cx="550" cy="478" rx="330" ry="90" fill="url(#spillRed)"/>
+
+  <!-- mounting wires & standoffs -->
+  <g fill="#3a3330"><circle cx="130" cy="112" r="5"/><circle cx="970" cy="112" r="5"/><circle cx="130" cy="420" r="5"/><circle cx="970" cy="420" r="5"/></g>
+
+  <!-- ===== the mark, traced from the logo (logo pixel units, scaled 2.8x) ===== -->
+  <defs>
+    <path id="bar1" vector-effect="non-scaling-stroke" d="M26.2 32 L39.2 32 L31.28 66.59 Q30.5 70 27 70 L14 70 L21.92 35.41 Q22.7 32 26.2 32Z"/>
+    <path id="bar2" vector-effect="non-scaling-stroke" d="M52.2 32 L65.2 32 L57.28 66.59 Q56.5 70 53 70 L40 70 L47.92 35.41 Q48.7 32 52.2 32Z"/>
+    <path id="bar3" vector-effect="non-scaling-stroke" d="M81 20 L94 20 L83.28 66.59 Q82.5 70 79 70 L66 70 L76.72 23.41 Q77.5 20 81 20Z"/>
+    <path id="bar4" vector-effect="non-scaling-stroke" d="M106.2 20 L119.2 20 L111.28 54.59 Q110.5 58 107 58 L94 58 L101.92 23.41 Q102.7 20 106.2 20Z"/>
+    <path id="bar5" vector-effect="non-scaling-stroke" d="M132.2 20 L145.2 20 L137.28 54.59 Q136.5 58 133 58 L120 58 L127.92 23.41 Q128.7 20 132.2 20Z"/>
+    <path id="tri1" vector-effect="non-scaling-stroke" d="M39.28 35.8 L44 51 L39.92 66.2 L35.2 51Z"/>
+    <path id="tri2" vector-effect="non-scaling-stroke" d="M65.28 35.8 L70 51 L65.92 66.2 L61.2 51Z"/>
+    <path id="tri3" vector-effect="non-scaling-stroke" d="M94 23.8 L98 39 L94 54.2 L90 39Z"/>
+    <path id="tri4" vector-effect="non-scaling-stroke" d="M119.28 23.8 L124 39 L119.92 54.2 L115.2 39Z"/>
+    <circle id="head1" vector-effect="non-scaling-stroke" cx="34" cy="20" r="6.6"/>
+    <circle id="head2" vector-effect="non-scaling-stroke" cx="59.8" cy="20" r="6.6"/>
+    <circle id="wheel1" vector-effect="non-scaling-stroke" cx="99.7" cy="71" r="6.4"/>
+    <circle id="wheel2" vector-effect="non-scaling-stroke" cx="125.3" cy="71" r="6.4"/>
+  </defs>
+
+  <!-- painted backer behind the tubes, in the logo's own colours -->
+  <g transform="translate(41,148) scale(2.8)" class="halo">
+    <g fill="#0b3a55" fill-opacity=".55"><use href="#bar1"/><use href="#bar2"/><use href="#bar3"/><use href="#bar4"/><use href="#bar5"/></g>
+    <g fill="#00b2c2" fill-opacity=".25"><use href="#tri1"/><use href="#tri2"/><use href="#head1"/><use href="#head2"/></g>
+    <g fill="#a3cc3a" fill-opacity=".25"><use href="#tri3"/><use href="#tri4"/><use href="#wheel1"/><use href="#wheel2"/></g>
+  </g>
+
+  <g class="buzz" filter="url(#glow)">
+    <g transform="translate(41,148) scale(2.8)">
+      <g class="tube" stroke="#3f86ff" stroke-width="5"><use href="#bar1"/><use href="#bar2"/><use href="#bar3"/><use href="#bar4"/><use href="#bar5"/></g>
+      <g class="tube" stroke="#e8f1ff" stroke-width="1.6"><use href="#bar1"/><use href="#bar2"/><use href="#bar3"/><use href="#bar4"/><use href="#bar5"/></g>
+      <g class="tube" stroke="#14c8d4" stroke-width="4.5"><use href="#tri1"/><use href="#tri2"/><use href="#head1"/><use href="#head2"/></g>
+      <g class="tube" stroke="#e4ffff" stroke-width="1.4"><use href="#tri1"/><use href="#tri2"/><use href="#head1"/><use href="#head2"/></g>
+      <g class="tube" stroke="#a6dc32" stroke-width="4.5"><use href="#tri3"/><use href="#tri4"/></g>
+      <g class="tube" stroke="#f4ffe0" stroke-width="1.4"><use href="#tri3"/><use href="#tri4"/></g>
+    </g>
+  </g>
+  <!-- wheels: flicker -->
+  <g class="flick" filter="url(#glow)">
+    <g transform="translate(41,148) scale(2.8)">
+      <g class="tube" stroke="#a6dc32" stroke-width="4.5"><use href="#wheel1"/><use href="#wheel2"/></g>
+      <g class="tube" stroke="#f4ffe0" stroke-width="1.4"><use href="#wheel1"/><use href="#wheel2"/></g>
+    </g>
+  </g>
+
+  <!-- ===== wordmark ===== -->
+  <g class="buzz" filter="url(#glow)" font-family="'Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif" font-weight="700" letter-spacing="6">
+    <text id="tMeals" class="tube" x="500" y="222" font-size="82" stroke="#5fb4ff" stroke-width="3.5">MEALS</text>
+    <text class="tube" x="500" y="222" font-size="82" stroke="#eaf5ff" stroke-width="1.2">MEALS</text>
+  </g>
+  <g class="flick" filter="url(#glow)" style="animation-delay:1.3s">
+    <rect class="tube" x="503" y="246" width="78" height="56" rx="24" stroke="#8cd03c" stroke-width="5"/>
+    <text class="tube" x="542" y="287" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-style="italic" font-size="36" stroke="#d9ff9e" stroke-width="2">on</text>
+  </g>
+  <g class="buzz" filter="url(#glow)" font-family="'Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif" font-weight="700" letter-spacing="6">
+    <text id="tWheels" class="tube" x="600" y="302" font-size="82" stroke="#5fb4ff" stroke-width="3.5">WHEELS</text>
+    <text class="tube" x="600" y="302" font-size="82" stroke="#eaf5ff" stroke-width="1.2">WHEELS</text>
+    <text id="tCentral" class="tube" x="506" y="372" font-size="40" letter-spacing="11" stroke="#2ec4c9" stroke-width="2.2">CENTRAL TEXAS</text>
+  </g>
+
+  <!-- ===== Holidays ===== -->
+  <g class="script buzz" filter="url(#glow)" font-family="Yellowtail,'Segoe Script','Brush Script MT',cursive" font-size="84" text-anchor="middle">
+    <text x="550" y="500" fill="#ff2d48" stroke="#ff2d48" stroke-width="3">Happy Holidays</text>
+    <text x="550" y="500" fill="#ffe1e5">Happy Holidays</text>
+  </g>
+  <g class="flake" filter="url(#glow)" fill="none" stroke-linecap="round">
+    <g id="flakeL" transform="translate(245,470)"><g class="spin"><use href="#flakeShape" stroke="#9fd8ff" stroke-width="4"/><use href="#flakeShape" stroke="#f2fbff" stroke-width="1.4"/></g></g>
+    <g id="flakeR" transform="translate(855,470)"><g class="spin" style="animation-direction:reverse"><use href="#flakeShape" stroke="#9fd8ff" stroke-width="4"/><use href="#flakeShape" stroke="#f2fbff" stroke-width="1.4"/></g></g>
+  </g>
+
+  <!-- string of lights -->
+  <path id="wire" d="M-40 -30 Q50 70 140 -10 Q235 70 330 -10 Q425 70 520 -10 Q615 70 710 -10 Q805 70 900 -10 Q995 70 1090 -10 Q1140 40 1160 -30" fill="none" stroke="#0b1a0e" stroke-width="2.5"/>
+  <g id="bulbs"></g>
+
+  <!-- snow drift -->
+  <path d="M-100 584 L-100 560 Q-40 540 30 556 Q110 572 190 552 Q280 534 360 556 Q450 576 540 554 Q630 536 720 558 Q810 576 900 552 Q990 534 1080 556 Q1150 570 1200 552 L1200 584 Z" fill="#e8f0f6"/>
+  <path d="M-100 584 L-100 572 Q0 560 120 572 Q260 584 400 570 Q560 556 700 572 Q860 586 1000 570 Q1110 560 1200 570 L1200 584 Z" fill="#c9d8e4"/>
+</svg>
+<canvas id="snow"></canvas>
+</div>
+<button id="fs" type="button">Full screen</button>
+<script>
+{
+  const wall=document.getElementById('wall'), fs=document.getElementById('fs');
+  wall.addEventListener('click',()=>wall.classList.toggle('off'));
+  fs.addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch(e){fs.textContent='Full screen not available here';}
+  });
+  document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+  let t;
+  const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),3000);};
+  ['mousemove','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,wake));
+  wake();
+  if(location.hash==='#still') fs.remove();
+
+  const NS='http://www.w3.org/2000/svg', wire=document.getElementById('wire'), bulbs=document.getElementById('bulbs');
+  const colors=['#ff2d48','#2fe36a','#ffc83a','#3fa8ff','#ff2d48','#2fe36a','#ffc83a','#f2f2ff'];
+  const len=wire.getTotalLength(), n=34;
+  const DEAD=[9,24];
+  bulbs.innerHTML=Array.from({length:n},(_,i)=>{
+    const d=(i+.5)*len/n, p=wire.getPointAtLength(d), q=wire.getPointAtLength(Math.min(len,d+1));
+    const ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI, c=colors[i%colors.length];
+    const tilt=(i%2?1:-1)*12;
+    const head=`<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${(ang*.3+tilt).toFixed(1)})">
+      <rect x="-3.5" y="0" width="7" height="8" rx="1.5" fill="#1d2b1f"/>`;
+    if(DEAD.includes(i)) return head+`
+      <ellipse cx="0" cy="17" rx="6.5" ry="10" fill="#2b2a2e" stroke="#4a4850" stroke-width=".8"/>
+      <ellipse cx="0" cy="10.5" rx="4.5" ry="2.6" fill="#151416"/>
+      <ellipse class="dim" cx="0" cy="17" rx="6.5" ry="10" fill="#ffb24a" opacity="0"/>
+      <path d="M-2 9.5 L1 14 L-1.5 17.5 L2.2 21.5 L0.5 26 M1 14 L4.5 15.5 M-1.5 17.5 L-5 19.5" fill="none" stroke="#9a98a4" stroke-width=".7" stroke-linejoin="round"/>
+      <ellipse cx="-2" cy="14" rx="1.4" ry="3" fill="#fff" opacity=".18"/>
+      <g class="sparks" filter="url(#glow)"></g></g>`;
+    return head+`
+      <g class="bulb" filter="url(#glow)" style="animation-delay:${(-(i*0.37)%2.6).toFixed(2)}s">
+        <ellipse cx="0" cy="17" rx="6.5" ry="10" fill="${c}"/>
+        <ellipse cx="-1.5" cy="14" rx="2" ry="4" fill="#fff" opacity=".55"/>
+      </g></g>`;
+  }).join('');
+
+  const sparkStill=matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash==='#still';
+  const burst=(g,frozenAt)=>{
+    const dim=g.parentNode.querySelector('.dim');
+    let flash=g.querySelector("circle");if(!flash){flash=document.createElementNS(NS,"circle");flash.setAttribute("cx","0");flash.setAttribute("cy","8.5");flash.setAttribute("r","3.2");flash.setAttribute("fill","#fff8d8");g.appendChild(flash);}
+    const parts=Array.from({length:7+Math.floor(Math.random()*5)},()=>{
+      const a=Math.PI*(.15+Math.random()*.7)+(Math.random()<.5?0:Math.PI*.0), v=110+Math.random()*120;
+      const el=document.createElementNS(NS,'line');
+      el.setAttribute('stroke',Math.random()<.5?'#fff6c8':'#ffb43a');el.setAttribute('stroke-width',(1.4+Math.random()*1.4).toFixed(2));el.setAttribute('stroke-linecap','round');
+      g.appendChild(el);
+      return{el,vx:Math.cos(a)*v*(Math.random()<.5?-1:1),vy:Math.sin(a)*v*.6-10,life:.35+Math.random()*.35};
+    });
+    const render=t=>{
+      for(const s of parts){
+        const k=Math.min(1,t/s.life)**1.5, x=s.vx*t, y=8+s.vy*t+160*t*t, x2=s.vx*Math.max(0,t-.07), y2=8+s.vy*Math.max(0,t-.07)+160*Math.max(0,t-.07)**2;
+        s.el.setAttribute('x1',x2.toFixed(2));s.el.setAttribute('y1',y2.toFixed(2));s.el.setAttribute('x2',x.toFixed(2));s.el.setAttribute('y2',y.toFixed(2));
+        s.el.setAttribute('opacity',(1-k).toFixed(2));
+      }
+      if(dim) dim.setAttribute('opacity',t<.12?(.55*(1-t/.12)).toFixed(2):'0');
+      flash.setAttribute("opacity",t<.15?(1-t/.15).toFixed(2):"0");
+    };
+    if(frozenAt!==undefined){render(frozenAt);return;}
+    const t0=performance.now();
+    const step=now=>{const t=(now-t0)/1000;render(t);if(t<.75)requestAnimationFrame(step);else{parts.forEach(s=>s.el.remove());if(dim)dim.setAttribute('opacity','0');}};
+    requestAnimationFrame(step);
+  };
+  const sparkers=[...bulbs.querySelectorAll('.sparks')];
+  if(sparkStill){ if(sparkers[1]) burst(sparkers[1],.11); }
+  else sparkers.forEach(g=>{
+    const loop=()=>{
+      burst(g);
+      if(Math.random()<.4) setTimeout(()=>burst(g),160+Math.random()*200);
+      setTimeout(loop,5000+Math.random()*9000);
+    };
+    setTimeout(loop,1500+Math.random()*5000);
+  });
+  const svg=document.querySelector('.wall svg'), cv=document.getElementById('snow'), ctx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash==='#still';
+  const CYCLE=300, MELT=10, GROW=CYCLE-MELT-40;
+  let dpr=1,W,H,M,flakes=[],surfaces=[],t0=performance.now(),last=t0,lastCyc=0;
+
+  const mk=(x0,x1,base,max)=>{const n=Math.max(2,Math.ceil(x1-x0)+1);return{x0,x1,base,max,n,h:new Float32Array(n)};};
+  const flat=y=>()=>y;
+  const arc=(cx,cy,r)=>x=>cy-Math.sqrt(Math.max(0,r*r-(x-cx)**2));
+  const capAt=(s,i)=>{if(s.cap)return s.cap[i];const u=(i/(s.n-1))*2-1;return s.max*Math.sqrt(Math.max(0,1-u**4));};
+  const build=()=>{
+    surfaces.length=0;
+    const X=v=>v*2.8+41, Y=v=>v*2.8+148;
+    [[22.7,39.2,32],[48.7,65.2,32],[77.5,94,20],[102.7,119.2,20],[128.7,145.2,20]]
+      .forEach(([a,b,y])=>surfaces.push(mk(X(a)+3,X(b),flat(Y(y)-2),13)));
+    [[34,20,6.6],[59.8,20,6.6]].forEach(([cx,cy,r])=>{const c=X(cx),rr=r*2.8+1.5;surfaces.push(mk(c-rr*.8,c+rr*.8,arc(c,Y(cy),rr),9));});
+    surfaces.push(mk(512,572,flat(244),8));
+    const S=4, oc=document.createElement('canvas'), ox=oc.getContext('2d',{willReadFrequently:true});
+    [['tMeals',82,3.5,10],['tWheels',82,3.5,10],['tCentral',40,2.2,6]].forEach(([id,fs,sw,maxH])=>{
+      const el=document.getElementById(id), base=+el.getAttribute('y'), cs=getComputedStyle(el);
+      for(let i=0;i<el.getNumberOfChars();i++){
+        const e=el.getExtentOfChar(i), ch=el.textContent[i];
+        if(ch===' ') continue;
+        const pad=6, w=Math.ceil(e.width)+pad*2, hh=Math.ceil(fs*1.3);
+        oc.width=w*S; oc.height=hh*S;
+        ox.clearRect(0,0,oc.width,oc.height);
+        ox.font=`${cs.fontWeight} ${fs*S}px ${cs.fontFamily}`;
+        ox.lineWidth=sw*S; ox.lineJoin='round'; ox.fillStyle=ox.strokeStyle='#000';
+        const oy=fs*1.15;
+        ox.fillText(ch,pad*S,oy*S); ox.strokeText(ch,pad*S,oy*S);
+        const img=ox.getImageData(0,0,oc.width,oc.height).data, top=[];
+        for(let c=0;c<w;c++){
+          let best=Infinity;
+          for(let k=0;k<S;k++){const px=c*S+k;for(let y=0;y<oc.height;y++){if(img[(y*oc.width+px)*4+3]>110){best=Math.min(best,y/S);break;}}}
+          top.push(best);
+        }
+        let c0=top.findIndex(v=>v<Infinity), c1=top.length-1; while(c1>0&&top[c1]===Infinity)c1--;
+        if(c0<0) continue;
+        const gap=top.slice(c0,c1+1).map(v=>v===Infinity), prof=top.slice(c0,c1+1).map(v=>v===Infinity?base:v+base-oy);
+        const n=prof.length, cap=new Float32Array(n);
+        for(let j=0;j<n;j++){
+          if(gap[j]){cap[j]=0;continue;}
+          const a=prof[Math.max(0,j-2)], b=prof[Math.min(n-1,j+2)];
+          const slope=(gap[Math.max(0,j-2)]||gap[Math.min(n-1,j+2)])?9:Math.abs(b-a)/4;
+          cap[j]=maxH*Math.max(0,1-slope*0.9);
+        }
+        for(let pass=0;pass<3;pass++)for(let j=0;j<n;j++){
+          const l=j?cap[j-1]:0, r=j<n-1?cap[j+1]:0;
+          cap[j]=Math.min(cap[j],l+1.6,r+1.6);
+        }
+        const x0=e.x-pad+c0, s=mk(x0,x0+n-1,x=>prof[Math.max(0,Math.min(n-1,Math.round(x-x0)))],maxH);
+        s.n=n; s.h=new Float32Array(n); s.cap=cap; s.minBase=Math.min(...prof);
+        surfaces.push(s);
+      }
+    });
+    surfaces.sort((a,b)=>(a.minBase??a.base(a.x0))-(b.minBase??b.base(b.x0)));
+    const bb=document.querySelector(".script text").getBBox();
+    document.getElementById("flakeL").setAttribute("transform",`translate(${(bb.x-50).toFixed(1)},${(bb.y+bb.height*.55).toFixed(1)})`);
+    document.getElementById("flakeR").setAttribute("transform",`translate(${(bb.x+bb.width+50).toFixed(1)},${(bb.y+bb.height*.55).toFixed(1)})`);
+  };
+  const fill=f=>{for(const s of surfaces)for(let i=0;i<s.n;i++)s.h[i]=capAt(s,i)*f*(.85+.15*Math.sin(i*.7+s.x0));};
+  const size=()=>{
+    dpr=devicePixelRatio||1;W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;
+    M=svg.getScreenCTM();
+    flakes=Array.from({length:Math.round(W*H/16000/dpr)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.6)*dpr,s:Math.random()*.6+.3,w:Math.random()*6.28}));
+  };
+  const land=(sx,sy)=>{
+    for(const s of surfaces){
+      if(sx<s.x0||sx>s.x1) continue;
+      const i=Math.round(sx-s.x0), top=s.base(sx)-s.h[i];
+      if(sy<top) return false;
+      if(sy-top>6) continue;
+      for(let k=-5;k<=5;k++){const j=i+k;if(j<0||j>=s.n)continue;s.h[j]=Math.min(capAt(s,j),s.h[j]+.9*Math.exp(-(k*k)/8));}
+      return true;
+    }
+    return false;
+  };
+  const drawPiles=alpha=>{
+    ctx.setTransform(dpr*M.a,0,0,dpr*M.d,dpr*M.e,dpr*M.f);
+    ctx.globalAlpha=alpha;
+    for(const pass of [['#b9c9d8',1.2],['#f6fafd',0]]){
+      ctx.fillStyle=pass[0];
+      for(const s of surfaces){
+        ctx.beginPath();
+        for(let i=0;i<s.n;i++){const x=s.x0+i;ctx.lineTo(x,s.base(x)-s.h[i]+pass[1]*Math.min(1,s.h[i]));}
+        for(let i=s.n-1;i>=0;i--){const x=s.x0+i;ctx.lineTo(x,s.base(x)+.5);}
+        ctx.fill();
+      }
+    }
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  };
+  const draw=now=>{
+    const dt=Math.min(.1,(now-last)/1000);last=now;
+    const el=(now-t0)/1000, age=el%CYCLE, cyc=Math.floor(el/CYCLE);
+    if(cyc!==lastCyc){lastCyc=cyc;for(const s of surfaces)s.h.fill(0);}
+    const lvl=(.28+.72*Math.sqrt(Math.min(1,age/GROW)))*.68;
+    for(const s of surfaces)for(let i=0;i<s.n;i++)s.h[i]=Math.max(s.h[i],capAt(s,i)*lvl*(.85+.15*Math.sin(i*.7+s.x0)));
+    const melt=age>CYCLE-MELT?(CYCLE-age)/MELT:1;
+    ctx.clearRect(0,0,W,H);
+    drawPiles(melt);
+    ctx.fillStyle='#fff';
+    for(const f of flakes){
+      f.y+=f.s*dpr;f.w+=.01;f.x+=Math.sin(f.w)*.4*dpr;
+      const sx=(f.x/dpr-M.e)/M.a, sy=(f.y/dpr-M.f)/M.d;
+      if(f.y>H||(melt===1&&land(sx,sy))){f.y=-5;f.x=Math.random()*W;continue;}
+      ctx.globalAlpha=Math.min(1,f.r/(2.8*dpr)+.25)*.85;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  };
+  const drawStill=()=>{
+    ctx.clearRect(0,0,W,H);drawPiles(1);ctx.fillStyle='#fff';
+    for(const f of flakes){ctx.globalAlpha=Math.min(1,f.r/(2.8*dpr)+.25)*.85;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}
+    ctx.globalAlpha=1;
+  };
+  const ro=new ResizeObserver(()=>{size();if(still)drawStill();});
+  document.fonts.ready.then(()=>{
+    build();size();
+    if(still){fill(.75);drawStill();ro.observe(document.body);}
+    else{ro.observe(document.body);requestAnimationFrame(t=>{last=t;draw(t);});}
+  });
+  window.__snow={surfaces,skip:s=>{t0-=s*1000;}};
+}
+</script>
+</body>
+</html>

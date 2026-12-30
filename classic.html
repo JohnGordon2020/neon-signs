@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meals on Wheels neon sign</title>
+<meta name="claude:search" content="A full-screen animated neon sign of the Meals on Wheels Central Texas logo, glowing on a dark brick wall. Made to show on a TV or lobby display; parts of the sign gently flicker. Click to switch it on and off, or use the full-screen button. Also called a neon logo, digital signage or a screensaver.">
+<style>
+  html,body{margin:0;height:100%;background:#120d0b;overflow:hidden}
+  body{font-family:system-ui,sans-serif;color:#cfc4bc}
+  body.idle{cursor:none}
+  .wall{width:100vw;height:100vh;overflow:hidden;cursor:pointer;
+    background-color:#2a1c17;
+    background-image:
+      linear-gradient(#1a110e 3px,transparent 3px),
+      linear-gradient(90deg,#1a110e 3px,transparent 3px),
+      linear-gradient(90deg,#1a110e 3px,transparent 3px);
+    background-size:100% 46px,120px 92px,120px 92px;
+    background-position:0 0,0 0,60px 46px;
+    box-shadow:inset 0 0 180px 40px rgba(0,0,0,.85);}
+  svg{width:100%;height:100%;display:block}
+  .tube{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s, filter .25s}
+  .off .tube{opacity:.18;filter:none!important}
+  .off .halo{opacity:0}
+  .halo{transition:opacity .3s}
+  .flick{animation:flick 6s infinite}
+  .buzz{animation:buzz 3.2s infinite}
+  @keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.25}}
+  @keyframes buzz{0%,100%{opacity:1}50%{opacity:.93}}
+  #fs{position:fixed;right:20px;bottom:20px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5a4a42;background:rgba(20,14,12,.8);color:#e8ddd5;font:15px system-ui,sans-serif;cursor:pointer;transition:opacity .4s}
+  #fs:focus-visible{outline:2px solid #14c8d4;outline-offset:2px}
+  body.idle #fs{opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.flick,.buzz{animation:none}}
+</style>
+</head>
+<body>
+<div class="wall" id="wall" title="Click to switch the sign on/off">
+<svg viewBox="0 -34 1100 618" role="img" aria-label="Meals on Wheels Central Texas logo rendered as a neon sign">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="800">
+      <feGaussianBlur stdDeviation="2.5" result="b1"/>
+      <feGaussianBlur stdDeviation="8" result="b2"/>
+      <feGaussianBlur stdDeviation="20" result="b3"/>
+      <feMerge><feMergeNode in="b3"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="spill" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2ec4c9" stop-opacity=".22"/>
+      <stop offset="60%" stop-color="#8cd03c" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse class="halo" cx="550" cy="275" rx="520" ry="240" fill="url(#spill)"/>
+
+  <!-- mounting wires & standoffs -->
+  <g stroke="#0c0807" stroke-width="2" opacity=".7">
+    <line x1="130" y1="0" x2="130" y2="90"/><line x1="970" y1="0" x2="970" y2="90"/>
+  </g>
+  <g fill="#3a3330"><circle cx="130" cy="92" r="5"/><circle cx="970" cy="92" r="5"/><circle cx="130" cy="470" r="5"/><circle cx="970" cy="470" r="5"/></g>
+
+  <!-- ===== the mark, traced from the logo (logo pixel units, scaled 2.8x) ===== -->
+  <defs>
+    <path id="bar1" vector-effect="non-scaling-stroke" d="M26.2 32 L39.2 32 L31.28 66.59 Q30.5 70 27 70 L14 70 L21.92 35.41 Q22.7 32 26.2 32Z"/>
+    <path id="bar2" vector-effect="non-scaling-stroke" d="M52.2 32 L65.2 32 L57.28 66.59 Q56.5 70 53 70 L40 70 L47.92 35.41 Q48.7 32 52.2 32Z"/>
+    <path id="bar3" vector-effect="non-scaling-stroke" d="M81 20 L94 20 L83.28 66.59 Q82.5 70 79 70 L66 70 L76.72 23.41 Q77.5 20 81 20Z"/>
+    <path id="bar4" vector-effect="non-scaling-stroke" d="M106.2 20 L119.2 20 L111.28 54.59 Q110.5 58 107 58 L94 58 L101.92 23.41 Q102.7 20 106.2 20Z"/>
+    <path id="bar5" vector-effect="non-scaling-stroke" d="M132.2 20 L145.2 20 L137.28 54.59 Q136.5 58 133 58 L120 58 L127.92 23.41 Q128.7 20 132.2 20Z"/>
+    <path id="tri1" vector-effect="non-scaling-stroke" d="M39.28 35.8 L44 51 L39.92 66.2 L35.2 51Z"/>
+    <path id="tri2" vector-effect="non-scaling-stroke" d="M65.28 35.8 L70 51 L65.92 66.2 L61.2 51Z"/>
+    <path id="tri3" vector-effect="non-scaling-stroke" d="M94 23.8 L98 39 L94 54.2 L90 39Z"/>
+    <path id="tri4" vector-effect="non-scaling-stroke" d="M119.28 23.8 L124 39 L119.92 54.2 L115.2 39Z"/>
+    <circle id="head1" vector-effect="non-scaling-stroke" cx="34" cy="20" r="6.6"/>
+    <circle id="head2" vector-effect="non-scaling-stroke" cx="59.8" cy="20" r="6.6"/>
+    <circle id="wheel1" vector-effect="non-scaling-stroke" cx="99.7" cy="71" r="6.4"/>
+    <circle id="wheel2" vector-effect="non-scaling-stroke" cx="125.3" cy="71" r="6.4"/>
+  </defs>
+
+  <!-- painted backer behind the tubes, in the logo's own colours -->
+  <g transform="translate(41,148) scale(2.8)" class="halo">
+    <g fill="#0b3a55" fill-opacity=".55"><use href="#bar1"/><use href="#bar2"/><use href="#bar3"/><use href="#bar4"/><use href="#bar5"/></g>
+    <g fill="#00b2c2" fill-opacity=".25"><use href="#tri1"/><use href="#tri2"/><use href="#head1"/><use href="#head2"/></g>
+    <g fill="#a3cc3a" fill-opacity=".25"><use href="#tri3"/><use href="#tri4"/><use href="#wheel1"/><use href="#wheel2"/></g>
+  </g>
+
+  <g class="buzz" filter="url(#glow)">
+    <g transform="translate(41,148) scale(2.8)">
+      <g class="tube" stroke="#3f86ff" stroke-width="5"><use href="#bar1"/><use href="#bar2"/><use href="#bar3"/><use href="#bar4"/><use href="#bar5"/></g>
+      <g class="tube" stroke="#e8f1ff" stroke-width="1.6"><use href="#bar1"/><use href="#bar2"/><use href="#bar3"/><use href="#bar4"/><use href="#bar5"/></g>
+      <g class="tube" stroke="#14c8d4" stroke-width="4.5"><use href="#tri1"/><use href="#tri2"/><use href="#head1"/><use href="#head2"/></g>
+      <g class="tube" stroke="#e4ffff" stroke-width="1.4"><use href="#tri1"/><use href="#tri2"/><use href="#head1"/><use href="#head2"/></g>
+      <g class="tube" stroke="#a6dc32" stroke-width="4.5"><use href="#tri3"/><use href="#tri4"/></g>
+      <g class="tube" stroke="#f4ffe0" stroke-width="1.4"><use href="#tri3"/><use href="#tri4"/></g>
+    </g>
+  </g>
+  <!-- wheels: flicker -->
+  <g class="flick" filter="url(#glow)">
+    <g transform="translate(41,148) scale(2.8)">
+      <g class="tube" stroke="#a6dc32" stroke-width="4.5"><use href="#wheel1"/><use href="#wheel2"/></g>
+      <g class="tube" stroke="#f4ffe0" stroke-width="1.4"><use href="#wheel1"/><use href="#wheel2"/></g>
+    </g>
+  </g>
+
+  <!-- ===== wordmark ===== -->
+  <g class="buzz" filter="url(#glow)" font-family="'Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif" font-weight="700" letter-spacing="6">
+    <text class="tube" x="500" y="222" font-size="82" stroke="#5fb4ff" stroke-width="3.5">MEALS</text>
+    <text class="tube" x="500" y="222" font-size="82" stroke="#eaf5ff" stroke-width="1.2">MEALS</text>
+  </g>
+  <g class="flick" filter="url(#glow)" style="animation-delay:1.3s">
+    <rect class="tube" x="503" y="246" width="78" height="56" rx="24" stroke="#8cd03c" stroke-width="5"/>
+    <text class="tube" x="542" y="287" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-style="italic" font-size="36" stroke="#d9ff9e" stroke-width="2">on</text>
+  </g>
+  <g class="buzz" filter="url(#glow)" font-family="'Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif" font-weight="700" letter-spacing="6">
+    <text class="tube" x="600" y="302" font-size="82" stroke="#5fb4ff" stroke-width="3.5">WHEELS</text>
+    <text class="tube" x="600" y="302" font-size="82" stroke="#eaf5ff" stroke-width="1.2">WHEELS</text>
+    <text class="tube" x="506" y="372" font-size="40" letter-spacing="11" stroke="#2ec4c9" stroke-width="2.2">CENTRAL TEXAS</text>
+  </g>
+</svg>
+</div>
+<button id="fs" type="button">Full screen</button>
+<script>
+{
+  const wall=document.getElementById('wall'), fs=document.getElementById('fs');
+  wall.addEventListener('click',()=>wall.classList.toggle('off'));
+  fs.addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch(e){fs.textContent='Full screen not available here';}
+  });
+  document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+  let t;
+  const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),3000);};
+  ['mousemove','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,wake));
+  wake();
+  if(location.hash==='#still') fs.remove();
+}
+</script>
+</body>
+</html>
